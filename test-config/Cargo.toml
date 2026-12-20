@@ -1,17 +1,17 @@
 [package]
 name = "test-config"
-version.workspace = true
-edition.workspace = true
+version = "0.5.0"
+edition = "2024"
 
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
 # Internal workspace dependencies
-chryzantema-types.workspace = true
-chryzantema-proto = { workspace = true, features = ["petal-config"] }
+chryzantema-types = "=0.5.0"
+chryzantema-error = { version = "0.5.0", features = ["petal-error"] }
 
 # External third-party dependencies
-extism-pdk.workspace = true
-serde.workspace = true
-serde_json.workspace = true
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154" }
+extism-pdk = { version =  "1.4.1", default-features = false }
