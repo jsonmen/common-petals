@@ -1,6 +1,6 @@
 [package]
 name = "special-event-w"
-version = "0.5.0"
+version = "0.5.3"
 edition = "2024"
 
 [lib]
@@ -8,8 +8,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Internal workspace dependencies
-chryzantema-types = "=0.5.0"
-chryzantema-proto = { version = "0.5.0", features = ["petal-config"] }
+chryzantema-types = "0.5.3"
+chryzantema-proto = { version = "0.5.3", features = ["petal-config"] }
 
 # External third-party dependencies
 serde = { version = "1.0.229", features = ["derive"] }

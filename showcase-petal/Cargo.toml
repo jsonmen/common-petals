@@ -1,6 +1,6 @@
 [package]
 name = "showcase-petal"
-version = "0.1.0"
+version = "0.5.3"
 edition = "2024"
 
 [lib]
@@ -8,9 +8,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Internal workspace dependencies
-chryzantema-types = "=0.5.0"
-chryzantema-proto = { version = "0.5.0", features = ["petal-config"] }
-chryzantema-error = { version = "0.5.0", features = ["petal-error"] }
+chryzantema-types = "0.5.3"
+chryzantema-proto = { version = "0.5.3", features = ["petal-config"] }
+chryzantema-error = { version = "0.5.3", features = ["petal-error"] }
 
 # External third-party dependencies
 serde = { version = "1.0.229", features = ["derive"] }

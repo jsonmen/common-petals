@@ -134,7 +134,7 @@ pub fn save_digest(payload: Types) -> FnResult<Types> {
 
     let raw_html = unsafe { http_get(input.url.clone())? };
     let text = html2text::from_read(raw_html.as_bytes(), 100_000)
-        .map_err(|e| PetalError::custom(&format!("HTML conversion failed: {:?}", e)))?;
+        .map_err(|e| PetalError::custom(format!("HTML conversion failed: {:?}", e)))?;
     let excerpt = truncate_chars(&text, input.max_chars);
 
     let mut notes = load_notes()?;
@@ -168,7 +168,7 @@ pub fn get_digest(payload: Types) -> FnResult<Types> {
         Some(note) => Ok(Types::Value(
             serde_json::to_value(note).map_err(|e| PetalError::json_ser(note, e))?,
         )),
-        None => Err(PetalError::custom(&format!("Digest '{}' not found", input.key)).into()),
+        None => Err(PetalError::custom(format!("Digest '{}' not found", input.key)).into()),
     }
 }
 

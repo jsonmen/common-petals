@@ -8,9 +8,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Internal workspace dependencies
-chryzantema-types = "=0.5.0"
-chryzantema-proto = { version = "0.5.0", features = ["model-metadata"] }
-chryzantema-error = { version = "0.5.0", features = ["petal-error"] }
+chryzantema-types = "0.5.3"
+chryzantema-proto = { version = "0.5.3", features = ["model-metadata"] }
+chryzantema-error = { version = "0.5.3", features = ["petal-error"] }
 
 # External third-party dependencies
 serde = { version = "1.0.229", features = ["derive"] }

@@ -27,7 +27,7 @@ pub fn fetch_page(payload: Types) -> FnResult<Types> {
             .map_err(|e| PetalError::payload_de(&value, e)),
         _ => Err(PetalError::incorrect_dt(
             "Types::Value".to_string(),
-            format!("Types::{:?}", &payload),
+            format!("Types::{:?}", payload),
         )),
     }?;
 
@@ -41,7 +41,7 @@ pub fn fetch_page(payload: Types) -> FnResult<Types> {
     // 2. Convert HTML to clean Markdown using html2text
     let max_width = 100_000;
     let clean_markdown = html2text::from_read(raw_html.as_bytes(), max_width)
-        .map_err(|e| PetalError::custom(&format!("HTML parsing failed: {:?}", e)))?;
+        .map_err(|e| PetalError::custom(format!("HTML parsing failed: {:?}", e)))?;
 
     // 3. Truncate if necessary to protect the LLM's context window and token costs
     let max_chars = 15000;

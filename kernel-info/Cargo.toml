@@ -1,6 +1,6 @@
 [package]
 name = "kernel-info"
-version = "0.5.0"
+version = "0.5.3"
 edition = "2024"
 
 [lib]
@@ -8,7 +8,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Internal workspace dependencies
-chryzantema-types = "=0.5.0"
+chryzantema-types = "0.5.3"
 
 # External third-party dependencies
 serde = { version = "1.0.229", features = ["derive"] }

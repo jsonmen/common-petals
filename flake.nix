@@ -8,6 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-utils.url = "github:numtide/flake-utils";
+    crane.url = "github:ipetkov/crane";
   };
 
   outputs =
@@ -16,6 +17,7 @@
       nixpkgs,
       rust-overlay,
       flake-utils,
+      crane,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -35,6 +37,8 @@
           targets = [ "wasm32-unknown-unknown" ];
         };
 
+        craneLib = (crane.mkLib pkgs).overrideToolchain rustToolchain;
+
         petals = pkgs.writeShellApplication {
           name = "petals";
           runtimeInputs = with pkgs; [
@@ -44,11 +48,80 @@
           ];
           text = builtins.readFile ./petals.sh;
         };
+
+        # Find all immediate subdirectories containing a Cargo.toml
+        entries = builtins.readDir ./.;
+        rustPkgs = builtins.filter (
+          name: entries.${name} == "directory" && builtins.pathExists (./. + "/${name}/Cargo.toml")
+        ) (builtins.attrNames entries);
+
+        mkCrateCheck =
+          name:
+          let
+            src = craneLib.cleanCargoSource (./. + "/${name}");
+            commonArgs = {
+              inherit src;
+              pname = name;
+              strictDeps = true;
+              nativeBuildInputs = with pkgs; [ pkg-config ];
+            };
+            cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+          in
+          craneLib.cargoClippy (
+            commonArgs
+            // {
+              inherit cargoArtifacts;
+              cargoClippyExtraArgs = "--all-targets -- -D warnings";
+            }
+          );
+
+        mkCrateFmtCheck =
+          name:
+          craneLib.cargoFmt {
+            src = craneLib.cleanCargoSource (./. + "/${name}");
+            pname = "${name}-fmt";
+          };
+
+        mkCrateTestCheck =
+          name:
+          let
+            src = craneLib.cleanCargoSource (./. + "/${name}");
+            commonArgs = {
+              inherit src;
+              pname = "${name}-test";
+              strictDeps = true;
+              nativeBuildInputs = with pkgs; [ pkg-config ];
+            };
+            cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+          in
+          craneLib.cargoTest (
+            commonArgs
+            // {
+              inherit cargoArtifacts;
+            }
+          );
+
+        crateChecks = builtins.listToAttrs (
+          builtins.concatMap (name: [
+            {
+              name = "rust-${name}-clippy";
+              value = mkCrateCheck name;
+            }
+            {
+              name = "rust-${name}-fmt";
+              value = mkCrateFmtCheck name;
+            }
+            {
+              name = "rust-${name}-test";
+              value = mkCrateTestCheck name;
+            }
+          ]) rustPkgs
+        );
       in
       {
         packages = {
           default = petals;
-          petals = petals;
+          inherit petals;
           chryzantema-petals = petals;
         };
 
@@ -65,6 +138,18 @@
             type = "app";
             program = "${petals}/bin/petals";
           };
+        };
+
+        checks = crateChecks // {
+          petals-shellcheck =
+            pkgs.runCommand "petals-shellcheck"
+              {
+                nativeBuildInputs = [ pkgs.shellcheck ];
+              }
+              ''
+                shellcheck ${./petals.sh}
+                touch $out
+              '';
         };
 
         devShells.default = pkgs.mkShell {

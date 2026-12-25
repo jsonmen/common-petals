@@ -46,9 +46,9 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "chryzantema-error"
-version = "0.5.0"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d68264a6b34a02005c81545e02272b88eeddcb6bf8804a970abc85d93c79d9c3"
+checksum = "6e42f369a48c2f909896a3fe93fd8b34277ec4fb4eadf0bc224c281692d7450a"
 dependencies = [
  "serde_json",
  "thiserror",
@@ -56,9 +56,9 @@ dependencies = [
 
 [[package]]
 name = "chryzantema-types"
-version = "0.5.0"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e63ef3ab726c3b6feda0931103f5a92c2563f759701a63827868628a54cf0e36"
+checksum = "ffc243ce6ad912e950ee94c90c6776c7f2aa3b4031bb6676969ec752b88674b0"
 dependencies = [
  "extism-pdk",
  "serde",
@@ -432,7 +432,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "scrape"
-version = "0.5.0"
+version = "0.5.3"
 dependencies = [
  "chryzantema-error",
  "chryzantema-types",

@@ -34,9 +34,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "chryzantema-types"
-version = "0.5.0"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e63ef3ab726c3b6feda0931103f5a92c2563f759701a63827868628a54cf0e36"
+checksum = "ffc243ce6ad912e950ee94c90c6776c7f2aa3b4031bb6676969ec752b88674b0"
 dependencies = [
  "extism-pdk",
  "serde",
@@ -367,7 +367,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "wasm-random-quote"
-version = "0.5.0"
+version = "0.5.3"
 dependencies = [
  "chryzantema-types",
  "extism-pdk",

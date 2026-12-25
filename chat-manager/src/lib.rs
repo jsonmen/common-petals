@@ -39,7 +39,7 @@ pub fn create_chat(payload: Types) -> FnResult<Types> {
             .map_err(|e| PetalError::payload_de(&value, e)),
         _ => Err(PetalError::incorrect_dt(
             "Types::Value".to_string(),
-            format!("Types::{:?}", &payload),
+            format!("Types::{:?}", payload),
         )),
     }?;
 
@@ -57,14 +57,14 @@ pub fn remove_chat(payload: Types) -> FnResult<Types> {
         _ => {
             return Err(PetalError::incorrect_dt(
                 "Types::Value(String) (chat ID)".to_string(),
-                format!("Types::{:?}", &payload),
+                format!("Types::{:?}", payload),
             ))?;
         }
     };
 
     let mut current_chats = load_chats_map()?;
     if current_chats.remove(&chat_id_to_remove).is_none() {
-        return Err(PetalError::custom(&format!(
+        return Err(PetalError::custom(format!(
             "Chat '{}' not found in chats.json",
             chat_id_to_remove
         )))?;
@@ -81,7 +81,7 @@ pub fn get_chat(payload: Types) -> FnResult<Types> {
         _ => {
             return Err(PetalError::incorrect_dt(
                 "Types::Value(String) (chat ID)".to_string(),
-                format!("Types::{:?}", &payload),
+                format!("Types::{:?}", payload),
             ))?;
         }
     };
@@ -91,7 +91,7 @@ pub fn get_chat(payload: Types) -> FnResult<Types> {
         let json_value = serde_json::to_value(entry).map_err(|e| PetalError::json_ser(entry, e))?;
         Ok(Types::Value(json_value))
     } else {
-        Err(PetalError::custom(&format!(
+        Err(PetalError::custom(format!(
             "Chat '{}' does not exist in host registry",
             chat_id
         )))?

@@ -21,7 +21,7 @@ pub fn add_model(payload: Types) -> FnResult<Types> {
             .map_err(|e| PetalError::payload_de(&value, e)),
         _ => Err(PetalError::incorrect_dt(
             "Types::Value".to_string(),
-            format!("Types::{:?}", &payload),
+            format!("Types::{:?}", payload),
         )),
     }?;
 
@@ -83,7 +83,7 @@ pub fn remove_model(payload: Types) -> FnResult<Types> {
         _ => {
             return Err(PetalError::incorrect_dt(
                 "Types::Value(String) (model name)".to_string(),
-                format!("Types::{:?}", &payload),
+                format!("Types::{:?}", payload),
             )
             .into());
         }
@@ -117,7 +117,7 @@ pub fn get_model(payload: Types) -> FnResult<Types> {
         _ => {
             return Err(PetalError::incorrect_dt(
                 "Types::Value(String) (model name)".to_string(),
-                format!("Types::{:?}", &payload),
+                format!("Types::{:?}", payload),
             )
             .into());
         }

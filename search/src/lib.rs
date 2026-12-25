@@ -68,7 +68,7 @@ pub fn search(payload: Types) -> FnResult<Types> {
             .map_err(|e| PetalError::payload_de(&value, e)),
         _ => Err(PetalError::incorrect_dt(
             "Types::Value".to_string(),
-            format!("Types::{:?}", &payload),
+            format!("Types::{:?}", payload),
         )),
     }?;
 
